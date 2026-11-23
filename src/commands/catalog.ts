@@ -14,6 +14,7 @@ import { dirname, resolve } from 'node:path';
 import { callTool, type ToolResult } from '../lib/api.js';
 import { readSession } from '../lib/session.js';
 import { color } from '../lib/ui.js';
+import { lintPage } from '../lib/lint.js';
 
 export type CatalogOptions = {
   args: string[];
@@ -230,21 +231,19 @@ export async function collection(options: CatalogOptions): Promise<number> {
 const SURFACES = ['marketing', 'app', 'content', 'showcase'];
 
 /**
- * `npx noslopui check page.html`: the server's audit_page tool, so the CLI, an
- * agent and noslopUI's own publishing all judge a page by the same tells.
- * Exits 1 when there is a hard finding, so it can gate a CI step.
+ * `npx noslopui check page.html`: noslopUI's page lint, run on this machine
+ * (lib/lint.ts), the same checks the MCP `audit_page` tool and noslopUI's own
+ * publishing apply. Needs no sign-in and sends nothing. Exits 1 when there is
+ * a hard finding, so it can gate a CI step.
  */
 export async function checkPage(options: CatalogOptions): Promise<number> {
-  const key = requireKey();
   const file = requireArg(options, 'page to check (an .html file)');
   if (!existsSync(file)) throw new Error(`No file at ${file}.`);
   if (options.surface && !SURFACES.includes(options.surface)) throw new Error(`--surface takes ${SURFACES.join(', ')}.`);
   const html = readFileSync(file, 'utf-8');
   const css = options.css ? readFileSync(options.css, 'utf-8') : undefined;
-  const r = check(
-    await callTool(key, 'audit_page', { html, ...(css ? { css } : {}), ...(options.surface ? { surface: options.surface } : {}) }),
-  );
-  if (options.json) return out(JSON.stringify(r.data, null, 2)), r.data?.summary?.hard ? 1 : 0;
+  const r = { data: await lintPage(html, { ...(css ? { css } : {}), ...(options.surface ? { surface: options.surface } : {}) }) };
+  if (options.json) return out(JSON.stringify(r.data, null, 2)), r.data.summary.hard ? 1 : 0;
   const findings: any[] = r.data?.findings ?? [];
   const s = r.data?.summary ?? {};
   out(`${color.bold(file)}: ${s.hard ?? 0} hard, ${s.warning ?? 0} warnings, ${s.polish ?? 0} polish`);

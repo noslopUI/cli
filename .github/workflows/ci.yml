@@ -27,10 +27,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-  # The workflow lives on noslopui.com; the copy here is for `npx skills add`
-  # and for offline installs. A copy that can drift is a copy worth checking.
+  # The workflow and the page lint live on noslopui.com; the copies here are for
+  # `npx skills add`, offline installs and `noslopui check` running locally.
+  # A copy that can drift is a copy worth checking.
   skill-in-sync:
-    name: SKILL.md matches noslopui.com
+    name: SKILL.md and the lint match noslopui.com
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +39,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/sync-skill.mjs --check
+      - run: node scripts/sync-lint.mjs --check
 
   # Catches a `files` list that forgot something: if the published package is
   # missing dist/ or SKILL.md, install works and then falls over at run time.

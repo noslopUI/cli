@@ -46,7 +46,7 @@ ${color.bold('Catalog')}
   design-system <id>     Print a design system's DESIGN.md   --write DESIGN.md
   collections            List your saved collections
   collection <name|id>   Show one collection
-  check <file.html>      Check a page for the AI-design tells  --surface marketing|app|content|showcase, --css <file>
+  check <file.html>      Lint a page for the AI-design tells, locally (no sign-in)  --surface marketing|app|content|showcase, --css <file>
 
 ${color.bold('Options')}
   --agent <id>     Only this agent (repeatable): ${ADAPTERS.map((a) => a.id).join(', ')}

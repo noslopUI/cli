@@ -1,6 +1,6 @@
 {
   "name": "noslopui",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Connect your coding agent to noslopUI — hand-crafted UI components and portable design systems, over MCP.",
   "keywords": [
     "mcp",
@@ -25,6 +25,7 @@
   },
   "files": [
     "dist",
+    "lint",
     "SKILL.md",
     "README.md",
     "LICENSE"
@@ -38,6 +39,7 @@
     "test": "npm run build:test && node scripts/run-tests.mjs",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "sync-skill": "node scripts/sync-skill.mjs",
+    "sync-lint": "node scripts/sync-lint.mjs",
     "check-skill": "node scripts/sync-skill.mjs --check",
     "prepack": "npm run build"
   },
