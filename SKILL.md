@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Plans the page from the visitor's goal, chooses one design system and restyles real catalog components to it, writes the copy first, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-11-24.1
+version: 2026-12-08.1
 ---
 
 # noslopUI
@@ -27,7 +27,7 @@ where you are in it.
    sign-in their agent shows (often an "Authenticate" button), or to run
    `npx noslopui@latest login`. Then carry on from the same step. Don't build
    without the catalog while you wait.
-3. **Is this skill current?** This file is version **2026-11-24.1**. The
+3. **Is this skill current?** This file is version **2026-12-08.1**. The
    server's instructions name the current version. If theirs is newer, call
    `get_guide({ topic: "workflow" })` and follow that instead. Tell the user
    once: "Your installed noslopUI skill is out of date; `npx noslopui@latest
@@ -65,7 +65,7 @@ Every call runs as the user's account:
 4. **Ask about their brand before building**: logo, brand colours, typeface, real photography. Put their values into the system's tokens (their colour replaces `accent`) and keep the system's rules.
 5. **Collections only when the user asks for them.** Don't call `list_collections` or `get_collection` unless the user mentions their saved items, favourites or a collection, or names one. Never offer a collection as an option: the default "Favorites" list is where the save button drops single items, not a build kit. Without an ask, shortlist two or three design systems with `search_design_systems` and let the user pick.
 6. **If a gated tool says the trial has ended or the fair-use limit is reached, tell the user and stop**. Don't retry, and don't swap in something generated from scratch.
-7. **A Motion Lab effect is a signature moment, not a section.** Reach for one (`search_components` with `section: "motion_lab"`) when the user asks for an effect, motion, 3D or a showpiece, or the brief clearly calls for one. Then use one per page unless they ask for more. Recolour it through its `colorVars` to the design system's tokens, follow its `usage`, and keep its reduced-motion fallback.
+7. **Motion Lab (`search_components` with `section: "motion_lab"`) holds two kinds of motion.** A **showpiece** (background, material, 3D, text, scroll or cursor effect, device scene) is a signature moment: use it when the user asks for motion or the brief clearly calls for one, one per page unless they ask for more. A **UI interaction** (button, toggle, input, picker, toast, loader, menu, chart, gesture, card or AI chat piece) is an ordinary control with motion: check Motion Lab when the screen needs that control, use as many as it needs, and give them one motion style. Either way, recolour through `colorVars` to the design system's tokens, follow `usage`, keep the reduced-motion fallback, and drop any self-playing demo script so it only responds to the user.
 8. **Use the system's own hover, active and disabled states for every button, and where one is missing change the fill and the label colour together.** A hover that darkens the background but leaves dark text on it is unreadable, so check the label against the *new* fill, never just the old one. Variants (`button-secondary`, `-tinted`, `-outline`, `icon-button`) each have their own `-hover` entry in the DESIGN.md; do not reuse the primary's.
 9. **The catalog's photos, product shots and videos are noslopUI's demo media, not the user's.** Ask once how images should be done: (a) their own photos, (b) generated now with an image tool or an image API key they give you, (c) placeholder photos to replace before launch, or (d) labelled frames that name the shot. With nobody to answer: generate if an image tool or key is already available, otherwise labelled frames. Never ship an unrelated photo as if it were theirs, and never a demo's logo or lettering.
 10. **Never invent proof**: no numbers, ratings, quotes, names, logos or "trusted by" the user didn't give. Use a marked placeholder (at most two on a page) or show the product instead.
@@ -262,10 +262,14 @@ and styling aren't React-specific: converting to plain HTML, Vue or anything
 else is a mechanical step, not a rebuild. Never skip a structurally right
 component over its source format.
 
-**Effects are a separate kind.** `section: "motion_lab"` searches Motion Lab:
-shader backgrounds, 3D, liquid glass, text, cursor and scroll effects.
-- **When:** where the brief asks for one, or clearly calls for a showpiece.
-- **How many:** one per page, unless the user asks for more.
+**Motion is a separate section.** `section: "motion_lab"` searches Motion Lab.
+- **Showpieces** (backgrounds, materials, 3D, text, scroll and cursor effects,
+  device scenes): where the brief asks for one or clearly calls for it, one per
+  page unless the user asks for more.
+- **UI interactions** (buttons, toggles, inputs, pickers, toasts, loaders,
+  menus, charts, gestures, cards, AI chat pieces): whenever the screen needs
+  that control. Many play a scripted demo for their preview: remove the script
+  and wire the control to the real data and events.
 - **Details:** `get_component` gives its `usage`, `props`, `colorVars` and
   `libraries`.
 
