@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-24.1
+version: 2026-12-24.2
 ---
 
 # noslopUI
@@ -11,7 +11,8 @@ Motion Lab effects and portable design systems. This is the build workflow.
 
 **The idea:** two businesses in the same trade must not get the same page. So
 find the one true thing this business can lead with, and let it decide the
-words, the order and the look. The trade only sets the basics.
+words, the order and the look. The trade tells you what the page must answer,
+never which layout or look to use.
 
 ## Before you start
 
@@ -20,7 +21,7 @@ words, the order and the look. The trade only sets the basics.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-24.1**. If the server names a newer one, follow
+- **Version:** this is **2026-12-24.2**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -166,10 +167,13 @@ It answers with:
   with previews and ask which. If nobody can answer, take the one that suits the
   lead, not the one that suits the trade.
 - **`motion`**: effects that may do that job.
-- **`sections`**: candidate blocks. `browse_category` shows every block in a
-  category; use it for the hero and the section that carries the lead.
+- **`blocks`**: every block in each section's category, one line of structure
+  each.
 
-Pick blocks that fit the words you wrote. Never cut the words to fit a block.
+**A block is a structure.** Read past its demo: a software panel holds a price
+list, a list of cases or a photo just as well. For each section, name what goes in
+each slot, then take the structure that shows it best. The hero's must show the
+lead. Never cut the words to fit a block.
 
 ---
 
@@ -190,7 +194,7 @@ so never skip a good fit over its format.
 
 Post one block the user can redirect from: the lead and its source, what you left
 out, the headline and a runner-up, the system and why, the block for each section
-(or "hand-built: browsed X, nothing fit"), images, every assumption and
+(or "hand-built: no structure had X"), images, every assumption and
 placeholder. If the user is there, "go ahead?" is enough. If not, continue.
 
 ---
