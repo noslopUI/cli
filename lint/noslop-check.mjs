@@ -193,7 +193,7 @@ var TELLS = {
   "NS-TYPE-5": { level: "signal", budget: D, tell: "Monospace as costume", fix: "Mono for code, or when the system is mono-led." },
   "NS-TYPE-6": { level: "warning", tell: "Thin type scale for a marketing page", fix: "At 1440: hero 72\u201396px, section heads 44\u201360px, body 17\u201319px." },
   "NS-TYPE-7": { level: "signal", budget: C, tell: "Headline made of clipped sentences", fix: "One sentence with a subject and a verb." },
-  "NS-LAYOUT-1": { level: "warning", tell: "Thin page: too few sections", fix: "Six to nine sections from the visitor goal, each with one big thing." },
+  "NS-LAYOUT-1": { level: "warning", tell: "Thin page: too few sections", fix: "A section for each doubt the visitor has, each with one big thing." },
   "NS-LAYOUT-2": { level: "signal", budget: D, tell: "The same card grid repeated down the page", fix: "A different layout pattern per section." },
   "NS-LAYOUT-3": { level: "signal", budget: D, tell: "A strip of big numbers", fix: "Only with real numbers; otherwise show the product." },
   "NS-LAYOUT-4": { level: "signal", budget: D, tell: 'Three tiers with a "Most popular" middle', fix: "Price the way this business really charges." },
@@ -220,20 +220,20 @@ var TELLS = {
   "NS-CHROME-5": { level: "signal", budget: D, tell: "Bounce or spring easing", fix: "The system's durations and easing." },
   "NS-CHROME-6": { level: "hard", tell: "No focus style or no reduced-motion handling", fix: "Add :focus-visible styles and a prefers-reduced-motion rule." },
   "NS-CHROME-7": { level: "polish", tell: "Browser surfaces left default (selection colour)", fix: "Theme ::selection and the focus ring from the system." },
-  "NS-STYLE-1": { level: "warning", tell: "Three or more design signals on one page (budget: two)", fix: "Bring it to two or fewer: keep the ones that serve the brand, drop the rest." },
+  "NS-STYLE-1": { level: "warning", tell: "Four or more design signals on one page", fix: "Keep the ones that serve the brand, drop the rest." },
   "NS-STYLE-2": { level: "warning", tell: "Three or more copy signals on one page (budget: two)", fix: "Rewrite until two or fewer remain." },
   "NS-SEO-1": { level: "polish", tell: "Not exactly one h1, or a title outside 30\u201360 characters", fix: "One h1; a title that says what and for whom." }
 };
 var SIGNAL_BUDGET = 2;
+var WARN_OVER = { design: 3, copy: 2 };
 function applyBudget(findings) {
   const base = findings.filter((f) => !f.id.startsWith("NS-STYLE-"));
   const out = [...base];
   for (const [kind, id] of [["design", "NS-STYLE-1"], ["copy", "NS-STYLE-2"]]) {
     const sig = base.filter((f) => TELLS[f.id]?.budget === kind);
-    if (sig.length <= SIGNAL_BUDGET) continue;
+    if (sig.length <= WARN_OVER[kind]) continue;
     const t = TELLS[id];
-    const verdict = sig.length === SIGNAL_BUDGET + 1 ? "leaning into the house style" : "the AI house style";
-    out.push({ id, level: t.level, tell: t.tell, fix: t.fix, evidence: `${sig.length} signals, ${verdict}: ${sig.map((f) => `${f.id} ${f.tell.toLowerCase()}`).join("; ")}` });
+    out.push({ id, level: t.level, tell: t.tell, fix: t.fix, evidence: `${sig.length} signals, the AI house style: ${sig.map((f) => `${f.id} ${f.tell.toLowerCase()}`).join("; ")}` });
   }
   const order = { hard: 0, warning: 1, signal: 2, polish: 3 };
   return out.sort((a, b) => order[a.level] - order[b.level]);
@@ -598,7 +598,7 @@ function checkHtml(html, opts = {}) {
     const blocks = (box?.children ?? []).filter((c) => visible(c) && !["nav", "header", "footer", "script", "style"].includes(c.tag) && c.text.length > 0);
     sections = Math.max(sections, blocks.length);
   }
-  if (marketing && sections > 0 && sections < 6) add("NS-LAYOUT-1", `${sections} sections`);
+  if (marketing && sections > 0 && sections < 3) add("NS-LAYOUT-1", `${sections} sections`);
   const cardGrids = vis.filter((e) => e.cls.some((c) => /(^|:)grid-cols-[34]$/.test(c)) && e.children.length >= 3 && e.children.every((c) => c.cls.join(" ") === e.children[0].cls.join(" ") && c.cls.length > 0));
   if (cardGrids.length >= 3) add("NS-LAYOUT-2", `${cardGrids.length} grids of identical cards`);
   const NUM = /^[~≈]?[$£€]?\d[\d.,]*\s*(k|K|M|B|%|\+|x|×|★|\/5|\/7|hrs?|h|min|ms|s)?\+?(\s|$)/;

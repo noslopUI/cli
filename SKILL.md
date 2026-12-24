@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-24.5
+version: 2026-12-25.1
 ---
 
 # noslopUI
@@ -14,6 +14,10 @@ find the one true thing this business can lead with, and let it decide the
 words, the order and the look. The trade tells you what the page must answer,
 never which layout or look to use.
 
+**The test:** a page is good when the right visitor understands it, believes it
+and acts. Clever things that don't help with that are a cost: the owner has to
+keep them working.
+
 ## Before you start
 
 - **Tools missing?** Tell the user to run `npx noslopui@latest init`, or to add
@@ -21,7 +25,7 @@ never which layout or look to use.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-24.5**. If the server names a newer one, follow
+- **Version:** this is **2026-12-25.1**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -43,17 +47,17 @@ never which layout or look to use.
 
 ## The rules
 
-1. **Choose one design system before fetching any component, then restyle every component to it**: colours, type scale, spacing, radius, motion.
-2. **Search the catalog for every section before hand-building any of them.** Any component can be built in any system. **Keep its composition** (layout, scale, density, imagery) **and change its values** to the system. Build a section yourself only if nothing in its category fits, and say so.
+1. **Choose one design system before fetching any component, then restyle every component to it**: type, spacing, radius, motion, and what each colour is for. **The colours themselves come from the business**: theirs if they have some, otherwise from what they work with. Check contrast.
+2. **Every section does a job for the visitor**: it answers something that stops them, or moves them to the one action. Search the catalog first; a block's composition (layout, scale, density) is proven, so keep it and change its values. Build a section yourself when that shows the lead better, and say so.
 3. **Never substitute a catalog component for one the user explicitly saved** in a collection.
 4. **Ask before building**: what is true of this business and not of the one next door, then their logo, colours, typeface and photos. Their values go into the system's tokens; the system's rules stay.
 5. **Collections only when the user asks for them.** Never call `list_collections` or offer a collection unprompted.
 6. **If a gated tool says the trial has ended or the fair-use limit is reached, tell the user and stop**. Don't retry or generate a stand-in.
-7. **Motion Lab (`section: "motion_lab"`) holds two kinds of motion.** A **showpiece** (background, 3D, text, scroll, cursor) is at most one per page. The user doesn't have to ask: use it when it **shows the lead** better than a still picture, and skip it when it only decorates. A **UI interaction** (button, input, toast, menu, chart) is an ordinary control: use what the screen needs. Recolour through `colorVars`, keep the reduced-motion fallback, remove self-playing demo scripts.
+7. **Motion Lab (`section: "motion_lab"`) holds two kinds of motion.** A **showpiece** (background, 3D, text, scroll, cursor) is at most one per page. The user doesn't have to ask: use it when it **helps the visitor understand or decide**, and skip it when it only entertains. The same goes for anything interactive you build: the owner has to live with it. A **UI interaction** (button, input, toast, menu, chart) is an ordinary control: use what the screen needs. Recolour through `colorVars`, keep the reduced-motion fallback, remove self-playing demo scripts.
 8. **Use the system's own hover, active and disabled states.** Where one is missing, change the fill and the label colour together and check contrast on the new fill.
 9. **The catalog's photos and videos are noslopUI's demo media, not the user's.** Ask once: their own photos, generated now, placeholder photos, or labelled frames. Never ship an unrelated photo as theirs, or a demo's logo.
 10. **Never invent proof**: no numbers, ratings, quotes, names, logos or history the user didn't give. Use a marked placeholder (at most two on a page) or show the work instead.
-11. **Write the words before choosing the look, and check the page before calling it done**: `npx noslopui@latest check page.html` (`audit_page` only with no shell), then `get_guide({ topic: "review" })`. Hard findings always get fixed. Style tells are signals with a budget of two.
+11. **Write the words before choosing the look, and check the page before calling it done**: `npx noslopui@latest check page.html` (`audit_page` only with no shell), then `get_guide({ topic: "review" })`. Hard findings always get fixed. Style signals are notes, not faults.
 
 ---
 
@@ -115,7 +119,10 @@ date, a number, a name or a review to support it.
 `get_guide({ topic: "page-goals" })` for the visitor's goal and
 `get_guide({ topic: "copy" })`.
 
-1. **Plan** six to nine sections for a marketing or showcase page.
+1. **Plan the visit.** Write the one action, then two to five things that stop this
+   visitor from taking it (price, trust, area, time, "is mine worth it?"). Each one
+   gets a section that answers it. Stop when they are answered: four strong
+   sections beat nine thin ones.
    - The lead gets the first screen **and** the section after it.
    - Answer the card's beliefs somewhere on the page, in this business's order.
    - The first screen says in words what this is, where or for whom, and what
@@ -142,13 +149,20 @@ plan_page({
   lead: "Third generation laying slate by hand on listed houses",
   leadSource: "user",
   leavesOut: "24-hour emergency banner",
+  action: "call Anna to book a roof inspection",
+  doubts: [
+    { doubt: "will it cost a fortune?", answeredIn: "price" },
+    { doubt: "do they know listed buildings?", answeredIn: "how a slate roof is laid" }
+  ],
+  colours: { source: "subject", accent: "#4b5d6b", from: "wet Welsh slate; lead grey and lichen for the rest" },
   look: { styles: ["photo-led", "calm"], theme: "light" },
   motion: { kind: "scroll-parallax", why: "how a slate roof is laid, row by row" },
   canAsk: true,
   picture: { shows: "a slater's hands setting a slate on an old stone house", source: "frame" },
   sections: [
     { name: "hero", heading: "Slate roofs for old houses in Derbyshire", category: "hero-sections", query: "one large photo" },
-    { name: "how a slate roof is laid", heading: "Four weeks, start to finish", query: "steps with photos" }
+    { name: "how a slate roof is laid", heading: "Four weeks, start to finish", query: "steps with photos" },
+    { name: "price", heading: "Most repairs cost £180 to £400", category: "pricing-sections" }
   ]
 })
 ```
@@ -156,6 +170,10 @@ plan_page({
 Choose `look` from the lead's character, **not from the trade**: a craft lead is
 quiet and photo-led, a speed lead is bold and utilitarian. Take `category` from
 `get_guide({ topic: "catalog" })` when you know it.
+
+**`colours`:** their brand's if they have one (`theirs`). Otherwise `subject`: look
+at what they work with (the material, the place, the uniform, the van) and take the
+accent from it. Not the trade's usual blue. `system` only when neither says anything.
 
 **`motion`:** the kind of effect, and what the visitor
 understands because it moves: how it's made, how fast it goes, before and after, the
@@ -182,7 +200,8 @@ It answers with:
 **A block is a structure.** Read past its demo: a software panel holds a price
 list, a list of cases or a photo just as well. For each section, name what goes in
 each slot, then take the structure that shows it best. The hero's must show the
-lead. Never cut the words to fit a block.
+lead; if you can show it better yourself, build that one (`layout`) and use blocks
+for the sections around it. Never cut the words to fit a block.
 
 ---
 
@@ -219,21 +238,23 @@ fix. The hero sets the type, colour and voice for the rest.
 ## Step 8: Build the rest
 
 - **Restyle everything to the system.** Where a block's defaults conflict, the
-  system wins.
-- **Fit the brand into the tokens:** their colour replaces `accent`, their
-  wordmark face replaces the display face if it suits headlines. Check contrast
-  after substituting; if it fails, use a darker or lighter variant for text.
+  system wins on type, spacing, radius and what each colour is for.
+- **Put the plan's colours into the system's roles:** the accent, and the grounds
+  and neutrals leaning toward it. Their wordmark face replaces the display face
+  if it suits headlines. Check contrast after substituting; if it fails, use a
+  darker or lighter variant for text.
 - **Images:** `get_guide({ topic: "images" })`, then do what the user chose. With
   nobody to ask: generate if a tool or key is ready, otherwise labelled frames.
-- **Budget:** blocks carry signals of their own (an eyebrow, an italic word).
-  Keep two on the page at most and drop the rest.
+- **Interactive parts:** only where they answer a doubt or take the action (a price
+  by size, a free time, a before and after). The page must still work if one fails:
+  the phone number and prices are plain text.
 
 ---
 
 ## Step 9: Review the whole page
 
 `get_guide({ topic: "review" })` again, on the full page: lint, look at 1440 and
-390, the **swap test**, the **agreement test**, fresh eyes. Fix, then report what
+390, the **visitor test**, the **swap test**, the **agreement test**, fresh eyes. Fix, then report what
 you changed, what you assumed, and every placeholder.
 
 If the result doesn't land, change the lead or `browse_category` the weak
