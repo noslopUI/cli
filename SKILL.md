@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-24.3
+version: 2026-12-24.4
 ---
 
 # noslopUI
@@ -21,7 +21,7 @@ never which layout or look to use.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-24.3**. If the server names a newer one, follow
+- **Version:** this is **2026-12-24.4**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -144,6 +144,7 @@ plan_page({
   leavesOut: "24-hour emergency banner",
   look: { styles: ["photo-led", "calm"], theme: "light" },
   motion: { kind: "scroll-parallax", why: "how a slate roof is laid, row by row" },
+  picture: { shows: "a slater's hands setting a slate on an old stone house", source: "frame" },
   sections: [
     { name: "hero", heading: "Slate roofs for old houses in Derbyshire", category: "hero-sections", query: "one large photo" },
     { name: "how a slate roof is laid", heading: "Four weeks, start to finish", query: "steps with photos" }
@@ -160,6 +161,11 @@ understands because it moves: how it's made, how fast it goes, before and after,
 product in use. "none", with a reason, is a good answer for a page led by calm or
 urgency. Ordinary controls (date picker, menu, slider, form feedback) aren't this
 choice: `search_components({ section: "motion_lab" })` when the page needs one.
+
+**`picture`:** the one shot the page needs most: the work, the place, the product
+or the person. No photo and no image tool? `frame`: a labelled frame at the
+photo's real size. Never just leave it out. "none" is for a page carried by a
+working tool or by type.
 
 It answers with:
 - **`fixFirst`**: headings or a lead that any competitor could use. Fix these.

@@ -41,6 +41,7 @@
     "sync-skill": "node scripts/sync-skill.mjs",
     "sync-lint": "node scripts/sync-lint.mjs",
     "check-skill": "node scripts/sync-skill.mjs --check",
+    "version": "node scripts/sync-version.mjs && git add src/lib/version.ts",
     "prepack": "npm run build"
   },
   "devDependencies": {
