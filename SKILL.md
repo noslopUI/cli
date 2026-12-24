@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-24.2
+version: 2026-12-24.3
 ---
 
 # noslopUI
@@ -21,7 +21,7 @@ never which layout or look to use.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-24.2**. If the server names a newer one, follow
+- **Version:** this is **2026-12-24.3**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
