@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-25.1
+version: 2026-12-25.2
 ---
 
 # noslopUI
@@ -25,7 +25,7 @@ keep them working.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-25.1**. If the server names a newer one, follow
+- **Version:** this is **2026-12-25.2**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -55,7 +55,7 @@ keep them working.
 6. **If a gated tool says the trial has ended or the fair-use limit is reached, tell the user and stop**. Don't retry or generate a stand-in.
 7. **Motion Lab (`section: "motion_lab"`) holds two kinds of motion.** A **showpiece** (background, 3D, text, scroll, cursor) is at most one per page. The user doesn't have to ask: use it when it **helps the visitor understand or decide**, and skip it when it only entertains. The same goes for anything interactive you build: the owner has to live with it. A **UI interaction** (button, input, toast, menu, chart) is an ordinary control: use what the screen needs. Recolour through `colorVars`, keep the reduced-motion fallback, remove self-playing demo scripts.
 8. **Use the system's own hover, active and disabled states.** Where one is missing, change the fill and the label colour together and check contrast on the new fill.
-9. **The catalog's photos and videos are noslopUI's demo media, not the user's.** Ask once: their own photos, generated now, placeholder photos, or labelled frames. Never ship an unrelated photo as theirs, or a demo's logo.
+9. **The catalog's photos and videos are noslopUI's demo media, not the user's.** Ask once: their own photos, generated now, placeholder photos, or labelled frames. Nobody to ask: generate, or draw it; no empty boxes. Never ship an unrelated photo as theirs, or a demo's logo.
 10. **Never invent proof**: no numbers, ratings, quotes, names, logos or history the user didn't give. Use a marked placeholder (at most two on a page) or show the work instead.
 11. **Write the words before choosing the look, and check the page before calling it done**: `npx noslopui@latest check page.html` (`audit_page` only with no shell), then `get_guide({ topic: "review" })`. Hard findings always get fixed. Style signals are notes, not faults.
 
@@ -158,7 +158,7 @@ plan_page({
   look: { styles: ["photo-led", "calm"], theme: "light" },
   motion: { kind: "scroll-parallax", why: "how a slate roof is laid, row by row" },
   canAsk: true,
-  picture: { shows: "a slater's hands setting a slate on an old stone house", source: "frame" },
+  picture: { shows: "a cross-section of the roof: battens, nails, how the slates overlap", source: "drawing" },
   sections: [
     { name: "hero", heading: "Slate roofs for old houses in Derbyshire", category: "hero-sections", query: "one large photo" },
     { name: "how a slate roof is laid", heading: "Four weeks, start to finish", query: "steps with photos" },
@@ -182,9 +182,13 @@ urgency. Ordinary controls (date picker, menu, slider, form feedback) aren't thi
 choice: `search_components({ section: "motion_lab" })` when the page needs one.
 
 **`picture`:** the one shot the page needs most: the work, the place, the product
-or the person. No photo and no image tool? `frame`: a labelled frame at the
-photo's real size. Never just leave it out. "none" is for a page carried by a
+or the person. No photo and no image tool? `drawing`: one that explains the work, or
+a scene that could only be this business. `frame` only if the user asked for frames. "none" is for a page carried by a
 working tool or by type.
+
+**No `plan_page` among your tools?** Your client is showing an old list: ask the user
+to reconnect noslopUI later, and carry on. Write the same answers at the top of
+`copy.md`, then use `search_design_systems` and `find_sections`.
 
 It answers with:
 - **`fixFirst`**: headings or a lead that any competitor could use. Fix these.
@@ -244,7 +248,8 @@ fix. The hero sets the type, colour and voice for the rest.
   if it suits headlines. Check contrast after substituting; if it fails, use a
   darker or lighter variant for text.
 - **Images:** `get_guide({ topic: "images" })`, then do what the user chose. With
-  nobody to ask: generate if a tool or key is ready, otherwise labelled frames.
+  nobody to ask: generate if a tool or key is ready, otherwise draw it. No empty
+  boxes: list the photos the owner should take in your report.
 - **Interactive parts:** only where they answer a doubt or take the action (a price
   by size, a free time, a before and after). The page must still work if one fails:
   the phone number and prices are plain text.
