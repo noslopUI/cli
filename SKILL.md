@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-24.4
+version: 2026-12-24.5
 ---
 
 # noslopUI
@@ -21,7 +21,7 @@ never which layout or look to use.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-24.4**. If the server names a newer one, follow
+- **Version:** this is **2026-12-24.5**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -144,6 +144,7 @@ plan_page({
   leavesOut: "24-hour emergency banner",
   look: { styles: ["photo-led", "calm"], theme: "light" },
   motion: { kind: "scroll-parallax", why: "how a slate roof is laid, row by row" },
+  canAsk: true,
   picture: { shows: "a slater's hands setting a slate on an old stone house", source: "frame" },
   sections: [
     { name: "hero", heading: "Slate roofs for old houses in Derbyshire", category: "hero-sections", query: "one large photo" },
@@ -170,8 +171,10 @@ working tool or by type.
 It answers with:
 - **`fixFirst`**: headings or a lead that any competitor could use. Fix these.
 - **`looks`**: systems that differ from each other. Show the user two or three
-  with previews and ask which. If nobody can answer, take the one that suits the
-  lead, not the one that suits the trade.
+  with previews and ask which. With `canAsk: false` you get one, already chosen
+  for this lead: use it at full strength, don't tone it down.
+- **`heroes`**: three of different shapes. Write what your lead would look like
+  in each, then take the one that shows it best.
 - **`motion`**: effects that may do that job.
 - **`blocks`**: every block in each section's category, one line of structure
   each.
@@ -199,7 +202,7 @@ so never skip a good fit over its format.
 ## Step 6: The picks
 
 Post one block the user can redirect from: the lead and its source, what you left
-out, the headline and a runner-up, the system and why, the block for each section
+out, the headline and a runner-up, the system and why, the hero and why it beat the other two, the block for each section
 (or "hand-built: no structure had X"), images, every assumption and
 placeholder. If the user is there, "go ahead?" is enough. If not, continue.
 
