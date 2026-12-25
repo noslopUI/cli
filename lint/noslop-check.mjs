@@ -649,7 +649,7 @@ function checkHtml(html, opts = {}) {
   const bgUrls = [...css.matchAll(/url\(\s*['"]?([^'")]+)/g)].map((m) => m[1]);
   const stock = [...srcs, ...bgUrls].filter((s) => /picsum\.photos|source\.unsplash\.com|images\.unsplash\.com|loremflickr|placeimg|placehold\.(co|it|jp)|placeholder\.com|via\.placeholder|dummyimage|randomuser\.me|pravatar/.test(s));
   if (stock.length) add("NS-MEDIA-1", `${stock.length} image(s) from a stock/placeholder service, e.g. ${stock[0].slice(0, 70)}`);
-  const demo = [...srcs, ...bgUrls].filter((s) => /assets\.noslopui\.com/.test(s));
+  const demo = [...srcs, ...bgUrls].filter((s) => /assets\.noslopui\.com/.test(s) && !/\/(phone|iphone|tablet|desktop|laptop)-frame\.webp/.test(s));
   if (demo.length) add("NS-MEDIA-2", `${demo.length} asset(s) from assets.noslopui.com`);
   const orbs = vis.filter((e) => e.cls.some((c) => /(^|:)blur-(2xl|3xl|\[\d{2,}px\])$/.test(c)) && e.cls.some((c) => /rounded-full|absolute/.test(c)) && !e.text).length + vis.filter((e) => e.cls.some((c) => /\b(blob|orb|aurora|glow)\b/.test(c))).length;
   if (orbs >= 1) add("NS-MEDIA-3", `${orbs} blurred decorative shape(s)`);
