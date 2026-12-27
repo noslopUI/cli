@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Build a distinctive, non-generic page or app UI with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-25.5
+version: 2026-12-28.1
 ---
 
 # noslopUI
@@ -25,7 +25,7 @@ keep them working.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-25.5**. If the server names a newer one, follow
+- **Version:** this is **2026-12-28.1**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -216,7 +216,8 @@ for the sections around it. Never cut the words to fit a block.
 ## Step 5: Get the files
 
 1. `get_design_system_file` on the pick. Read all of it; the Do's and Don'ts do
-   the work.
+   the work. Its rules about look hold for any trade. Its lines about one trade
+   (booking, claims, which photos) are for sites like that: skip them on yours.
 2. The code for each block you'll use. With a shell, save it to files:
    `npx noslopui@latest get <id> --write ref/hero.tsx` keeps it out of the chat.
    Otherwise `get_component_code`.
