@@ -1,7 +1,7 @@
 ---
 name: noslopui
 description: Design a distinctive, non-generic page, app UI, slide deck, poster, PDF, social post, email or video with noslopUI's hand-crafted catalog over MCP. Finds the one true thing the business can lead with, writes the words first, picks a design system by character, restyles real catalog components to it, and checks the result against the measured AI-design tells (cream grounds, serif headline with one italic word, eyebrow labels, thin pages, invented proof). Use when asked to build a landing page, homepage, dashboard, portfolio or any new page or section, or to design slides, a pitch deck, poster, document, carousel or motion graphic, when the user mentions a noslopUI collection, or when a UI looks like "AI slop" and needs a real design system.
-version: 2026-12-28.3
+version: 2027-01-02.1
 ---
 
 # noslopUI
@@ -25,7 +25,7 @@ keep them working.
   build without them.
 - **Sign-in needed?** Ask the user to approve the sign-in their agent shows, or
   to run `npx noslopui@latest login`. Then carry on.
-- **Version:** this is **2026-12-28.3**. If the server names a newer one, follow
+- **Version:** this is **2027-01-02.1**. If the server names a newer one, follow
   `get_guide({ topic: "workflow" })` instead and mention once that
   `npx noslopui@latest update` refreshes the skill.
 - **Track Steps 1 to 9** in your task list if you have one.
@@ -209,6 +209,12 @@ It answers with:
   the page's one showpiece. **`fetchPieces`** names the ones to get for this page.
 - **`blocks`**: every block in each section's category, one line of structure
   each.
+
+**Nothing clearly fits?** Say so; don't settle quietly. Tell the user what is missing,
+show the two or three closest previews, and invite them to look for themselves:
+`noslopui.com/design-systems` for the look, `/explore` for blocks. They paste you the
+link of one they like; the last part of it is the id to fetch. What they choose by eye
+beats your guess. Nobody to ask: take the closest and say what you'd want to be better.
 
 **A block is a structure.** Read past its demo: a software panel holds a price
 list, a list of cases or a photo just as well. For each section, name what goes in
